@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant L'Authentique — Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== DESIGN TOKENS ===== */
+        :root {
+            --bg:           #0F0B06; /* لون خلفية الموقع الداكنة */
+            --card-bg:      #1A1209; /* لون خلفية بطاقات الأطباق */
+            --card-border:  #2C1F0F; /* لون إطار البطاقات الافتراضي */
+            --cream:        #EDE0C8; /* لون الخط الكريمي الفاتح */
+            --cream-dim:    #9A8A72; /* لون الخط الكريمي الخافت للنصوص الثانوية */
+            --gold:         #C9A043; /* لون الذهب الأساسي للمؤشرات والأسعار */
+            --gold-dim:     #7A6028; /* لون الذهب الخافت للتأثيرات الثانوية */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg); /* تعيين لون الخلفية العامة */
+            color: var(--cream); /* تعيين اللون الافتراضي للنصوص */
+            font-family: 'Lato', sans-serif; /* تعيين الخط الافتراضي للنصوص */
+            min-height: 100vh; /* جعل الحد الأدنى للارتفاع ملء الشاشة */
+            overflow-x: hidden; /* منع التمرير الأفقي لضمان سلامة الحركات */
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center; /* محاذاة نصوص الهيدر في المنتصف */
+            padding: 80px 20px 60px; /* إضافة مساحات داخلية علوية وسفلية */
+            position: relative; /* جعل الموضع نسبي لتركيب التأثيرات الخلفية */
+        }
+        .hero::before {
+            content: ''; /* إنشاء عنصر افتراضي للتأثير الضوئي */
+            position: absolute; /* جعل موضع التوهج مطلق */
+            inset: 0; /* تمديد التوهج على كامل مساحة الهيدر */
+            background: radial-gradient(ellipse at 50% 0%, rgba(201,160,67,0.12) 0%, transparent 70%); /* إضاءة دائرية ذهبية ناعمة من الأعلى */
+            pointer-events: none; /* منع التأثير من اعتراض نقرات الفأرة */
+        }
+        .hero-eyebrow {
+            font-size: 0.72rem; /* حجم خط صغير للنص الترحيبي العلوى */
+            letter-spacing: 0.35em; /* زيادة المسافات بين الحروف لمنح مظهر فاخر */
+            color: var(--gold); /* تلوين النص بالذهبي */
+            text-transform: uppercase; /* تحويل الحروف الإنجليزية إلى كابيتال */
+            margin-bottom: 16px; /* مسافة أسفل النص الترحيبي */
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif; /* تغيير خط العنوان الرئيسي */
+            font-size: clamp(2.4rem, 6vw, 4.2rem); /* جعل حجم الخط متجاوباً تلقائياً مع حجم الشاشة */
+            font-weight: 700; /* جعل الخط عريضاً */
+            color: var(--cream); /* تلوين العنوان بالكريمي */
+            margin-bottom: 12px; /* مسافة أسفل العنوان */
+            line-height: 1.1; /* تحديد ارتفاع السطر لتقارب الحروف عمودياً */
+        }
+        .hero-subtitle {
+            color: var(--cream-dim); /* تلوين العنوان الفرعي بلون خافت */
+            font-size: 0.95rem; /* تحديد حجم الخط */
+            font-weight: 300; /* جعل الخط نحيفاً خفيفاً */
+        }
+        .hero-divider {
+            width: 64px; /* تحديد عرض الخط الفاصل */
+            height: 1px; /* تحديد سمك الخط */
+            background: linear-gradient(to right, transparent, var(--gold), transparent); /* جعل الخط يتلاشى من الأطراف ويبرز ذهبياً في المنتصف */
+            margin: 24px auto 0; /* توسيط الخط الفاصل وإضافة مسافة علوية */
+        }
+
+        /* ===== STICKY NAV ===== */
+        .nav-wrapper {
+            position: sticky; /* جعل القائمة تلتصق بأعلى الصفحة عند التمرير */
+            top: 0; /* تحديد نقطة الالتصاق بأعلى الشاشة */
+            z-index: 100; /* رفع ترتيب الظهور لتبقى القائمة فوق المحتوى دائمًا */
+            background: rgba(15,11,6,0.92); /* خلفية داكنة شبه شفافة */
+            backdrop-filter: blur(14px); /* إضافة تأثير ضبابي زجاجي رائع للخلفية */
+            border-bottom: 1px solid var(--card-border); /* إضافة خط سفلي ناعم للقائمة */
+        }
+        .nav-tabs {
+            display: flex; /* تفعيل التوزيع المرن للأزرار */
+            justify-content: center; /* توسيط الأزرار أفقيًا */
+            max-width: 520px; /* الحد الأقصى لعرض منطقة الأزرار */
+            margin: 0 auto; /* توسيط الحاوية بالكامل */
+        }
+        .nav-tab {
+            flex: 1; /* جعل جميع الأزرار متساوية المساحة تمامًا */
+            padding: 18px 20px; /* مساحة ضغط مريحة داخل الزر */
+            background: none; /* إلغاء خلفية الزر الافتراضية */
+            border: none; /* إلغاء إطار الزر الافتراضي */
+            color: var(--cream-dim); /* لون الخط الافتراضي قبل التنشيط */
+            font-family: 'Lato', sans-serif; /* تعيين نوع الخط */
+            font-size: 0.92rem; /* حجم الخط */
+            font-weight: 700; /* جعل النص عريضًا */
+            cursor: pointer; /* تحويل مؤشر الفأرة إلى يد عند الوقوف على الزر */
+            transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* جعل تحول لون النص ناعماً للغاية */
+            display: flex; /* ترتيب الأيقونة والنص مرن */
+            align-items: center; /* توازي رأسي للأيقونة والنص */
+            justify-content: center; /* توسيط المحتويات داخل الزر */
+            gap: 7px; /* مسافة بين الأيقونة والنص */
+            position: relative; /* لتحديد تموضع الخط السفلي المتحرك */
+            letter-spacing: 0.05em; /* مسافة خفيفة بين الحروف */
+        }
+        .nav-tab::after {
+            content: ''; /* إنشاء الخط الذهبي السفلي التفاعلي */
+            position: absolute; /* وضع مطلق أسفل الزر */
+            bottom: 0; left: 0; right: 0; /* التمدد بعرض الزر بالكامل */
+            height: 2px; /* سمك الخط السفلي النشط */
+            background: var(--gold); /* تلوين الخط بالذهبي */
+            transform: scaleX(0); /* إخفاء الخط برسمه بعرض صفر افتراضياً */
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* تحريك تمدد الخط بسلاسة فائقة */
+        }
+        .nav-tab:hover { color: var(--cream); } /* تفتيح لون الخط قليلاً عند التمرير بالفأرة */
+        .nav-tab.active { color: var(--gold); } /* تلوين النص بالذهبي الكامل للتبويب النشط */
+        .nav-tab.active::after { transform: scaleX(1); } /* تمدد الخط السفلي بالكامل للتبويب النشط */
+        .tab-icon { font-size: 1.05rem; } /* حجم الأيقونة التعبيرية */
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            max-width: 1200px; /* العرض الأقصى لشبكة استعراض الطعام */
+            margin: 0 auto; /* توسيط المحتوى في الشاشات الكبيرة */
+            padding: 0 20px 80px; /* مساحات أمان جانبية وسفلية */
+        }
+
+        /* ===== SECTIONS WITH SMOOTH TRANSITION ===== */
+        .menu-section {
+            display: none; /* إخفاء الأقسام غير النشطة بشكل افتراضي */
+            padding-top: 48px; /* مسافة علوية داخل القسم */
+            opacity: 0; /* جعل القسم شفاف تماماً قبل التنشيط */
+            transform: translateY(15px); /* إزاحة القسم للأسفل قليلاً لتهيئة حركة الصعود */
+            transition: opacity 0.5s ease, transform 0.5s ease; /* ضبط سلاسة ظهور وانتقال الأقسام */
+        }
+        .menu-section.active {
+            display: block; /* إظهار القسم النشط في الهيكل */
+        }
+        .menu-section.fade-in {
+            opacity: 1; /* إيصال الشفافية للكامل في وضع الظهور */
+            transform: translateY(0); /* إعادة القسم لمكانه الأصلي صعوداً */
+        }
+
+        .section-header {
+            text-align: center; /* توسيط عناوين الأقسام */
+            margin-bottom: 40px; /* مسافة أسفل رأس القسم قبل الشبكة */
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif; /* نمط خط كلاسيكي فخم */
+            font-size: clamp(1.8rem, 4vw, 2.6rem); /* حجم خط مرن ومتجاوب */
+            color: var(--cream); /* اللون الكريمي الفاتح */
+            margin-bottom: 8px; /* مسافة بين العنوان والوصف */
+        }
+        .section-desc {
+            color: var(--cream-dim); /* اللون الخافت للوصف */
+            font-size: 0.88rem; /* حجم الخط للوصف التوضيحي */
+            font-weight: 300; /* خط خفيف ونحيف */
+        }
+
+        /* ===== CARDS GRID ===== */
+        .cards-grid {
+            display: grid; /* تفعيل نظام الشبكة الحديث */
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); /* توزيع تلقائي متجاوب للبطاقات */
+            gap: 25px; /* المسافات البينية بين كل بطاقة وأخرى */
+        }
+
+        /* ===== CARD ANIMATIONS ===== */
+        .card {
+            background: var(--card-bg); /* لون خلفية البطاقة */
+            border: 1px solid var(--card-border); /* الإطار الخارجي للبطاقة */
+            border-radius: 16px; /* زوايا منحنية ناعمة */
+            overflow: hidden; /* إخفاء أي محتوى يخرج عن نطاق زوايا البطاقة */
+            opacity: 0; /* تبدأ البطاقة مخفية لعمل تأثير الدخول المتتابع لها */
+            transform: translateY(20px) scale(0.98); /* إزاحة وتصغير تمهيداً لحركة الدخول */
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s ease, box-shadow 0.4s ease, opacity 0.4s ease; /* تجميع حركات التفاعل بسلاسة */
+            cursor: default; /* إبقاء مؤشر الفأرة عادي */
+        }
+        .card.loaded {
+            opacity: 1; /* إظهار البطاقة بالكامل بعد المعالجة */
+            transform: translateY(0) scale(1); /* إعادتها للحجم والموضع الطبيعي */
+        }
+        .card:hover {
+            transform: translateY(-6px) scale(1.01); /* رفع البطاقة وتكبيرها بشكل طفيف جداً وحيوي */
+            border-color: var(--gold-dim); /* تغيير الإطار للون الذهبي الخافت */
+            box-shadow: 0 12px 24px rgba(0,0,0,0.5), 0 0 15px rgba(201,160,67,0.05); /* إضافة ظلال عميقة وتوهج ذهبي خافت جداً */
+        }
+
+        .card-media {
+            position: relative; /* لجعل موقع شارات السعر والفيديو منسوباً إليها */
+            height: 210px; /* تحديد ارتفاع ثابت لمنطقة صورة الطبق */
+            overflow: hidden; /* إخفاء تمدد الصورة عند الحركة */
+        }
+        .card-media img {
+            width: 100%; height: 100%; /* ملء المساحة بالكامل */
+            object-fit: cover; /* المحافظة على أبعاد الصورة دون تشويه */
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); /* حركة زووم انسيابية وسلسة جداً */
+            display: block;
+        }
+        .card:hover .card-media img {
+            transform: scale(1.06) rotate(0.5deg); /* تكبير الصورة ودوران ميكروسكوبي مبهج عند التمرير */
+        }
+
+        .badge-price {
+            position: absolute; /* وضع مطلق فوق الصورة */
+            top: 12px; right: 12px; /* التموضع في الزاوية اليمنى العليا */
+            background: rgba(15,11,6,0.82); /* خلفية داكنة معتمة قليلاً للشارة */
+            backdrop-filter: blur(8px); /* تأثير زجاجي للشارة */
+            color: var(--gold); /* نص ذهبي للسعر */
+            font-size: 0.82rem; /* حجم خط الشارة */
+            font-weight: 700; /* خط عريض */
+            padding: 4px 12px; /* مساحة داخلية حول السعر */
+            border-radius: 20px; /* شارة بيضاوية دائرية */
+            border: 1px solid var(--gold-dim); /* إطار ذهبي رقيق للتمييز */
+            z-index: 1; /* إبقاء الشارة في المقدمة دائماً */
+        }
+        .badge-video {
+            position: absolute; /* وضع مطلق فوق الصورة */
+            top: 12px; left: 12px; /* التموضع في الزاوية اليسرى العليا */
+            background: rgba(201,160,67,0.18); /* خلفية ذهبية شبه شفافة */
+            backdrop-filter: blur(4px); /* تنعيم خلفية الشارة */
+            border: 1px solid var(--gold-dim); /* إطار الشارة */
+            color: var(--gold); /* تلوين الخط بالذهبي */
+            font-size: 0.72rem; /* حجم الخط */
+            padding: 4px 10px; /* مساحات الشارة */
+            border-radius: 20px; /* تدوير زوايا الشارة */
+            z-index: 1;
+        }
+
+        .card-body { padding: 22px; } /* مساحات داخلية لبيانات الطبق */
+        .card-name {
+            font-size: 1.12rem; /* حجم خط اسم الطبق */
+            font-weight: 700; /* خط عريض */
+            color: var(--cream); /* تلوين باللون الكريمي المضيء */
+            margin-bottom: 7px; /* مسافة تحت الاسم */
+        }
+        .card-desc {
+            font-size: 0.84rem; /* حجم خط وصف الطبق */
+            color: var(--cream-dim); /* لون خافت للنص التوضيحي البسيط */
+            font-weight: 300; /* خط نحيف */
+            line-height: 1.65; /* تباعد مريح للأسطر */
+            margin-bottom: 18px; /* مسافة قبل الفوتر والأزرار */
+            display: -webkit-box; /* تفعيل محددات تقليص حجم النصوص تلقائياً */
+            -webkit-line-clamp: 2; /* عرض سطرين فقط كحد أقصى وثم قطع الباقي بـ ... */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-footer {
+            display: flex; /* ترتيب مرن لعناصر الفوتر */
+            align-items: center; /* محاذاة أفقية مستقيمة */
+            justify-content: space-between; /* دفع السعر لليمين والزر لليسار */
+        }
+        .card-price {
+            font-size: 1.18rem; /* حجم خط السعر السفلي */
+            font-weight: 700; /* خط عريض */
+            color: var(--gold); /* تلوين السعر بالذهبي */
+        }
+        .card-price small {
+            font-size: 0.73rem; /* حجم رمز العملة الصغير */
+            color: var(--cream-dim); /* لون العملة */
+            font-weight: 400;
+            margin-left: 3px; /* مسافة أمان بجانب السعر */
+        }
+        .btn-details {
+            background: none; /* إلغاء خلفية الزر الافتراضية */
+            border: 1px solid var(--card-border); /* وضع إطار للزر متناسق مع البطاقة */
+            color: var(--cream-dim); /* لون الخط الافتراضي للزر */
+            font-family: 'Lato', sans-serif;
+            font-size: 0.79rem; /* حجم نص الزر */
+            padding: 8px 18px; /* مساحات الزر الداخلية */
+            border-radius: 20px; /* تدوير حواف الزر بالكامل */
+            cursor: pointer; /* جعل المؤشر يد عند الوقوف */
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1); /* جعل الاستجابة للحركة مرنة وتفاعلية */
+            letter-spacing: 0.03em;
+        }
+        .btn-details:hover {
+            border-color: var(--gold); /* تحول إطار الزر للذهبي عند التمرير */
+            color: var(--gold); /* تحول النص للذهبي */
+            background: rgba(201,160,67,0.05); /* إضافة مسحة ذهبية شديدة الشفافية في الخلفية */
+            transform: scale(1.04); /* تكبير الزر بشكل تفاعلي بسيط */
+        }
+
+        /* ===== MODAL IMPROVED ANIMATION ===== */
+        .modal-overlay {
+            display: none; /* مخفي افتراضياً */
+            position: fixed; /* تثبيت الطبقة على كامل أبعاد الشاشة */
+            inset: 0; /* التمدد في كافة الاتجاهات */
+            background: rgba(0,0,0,0.85); /* خلفية سوداء داكنة معتمة */
+            backdrop-filter: blur(8px); /* زيادة تعتيم وضبابية الخلفية لتركيز النظر على النافذة */
+            z-index: 1000; /* جعل الطبقة فوق كل شيء في الموقع */
+            align-items: center; /* توسيط عمودي للنافذة */
+            justify-content: center; /* توسيط أفقي للنافذة */
+            padding: 20px;
+            opacity: 0; /* تبدأ الشفافية بصفر لعمل تأثير التلاشي */
+            transition: opacity 0.35s ease; /* نعومة ظهور تلاشي الخلفية */
+        }
+        .modal-overlay.open {
+            display: flex; /* تحويلها لـ Flex عند الفتح للتوسيط */
+        }
+        .modal-overlay.fade-in {
+            opacity: 1; /* الوصول للشفافية الكاملة عند الفتح */
+        }
+
+        .modal {
+            background: var(--card-bg); /* لون خلفية النافذة المنبثقة */
+            border: 1px solid var(--card-border); /* الإطار الخارجي */
+            border-radius: 20px; /* حواف دائرية أنيقة */
+            max-width: 580px; /* أقصى عرض مسموح للنافذة */
+            width: 100%; /* ملء المساحة المتاحة حتى الحد الأقصى */
+            max-height: 90vh; /* أقصى ارتفاع مسموح لعدم الخروج عن الشاشة */
+            overflow-y: auto; /* تفعيل شريط التمرير الرأسي الداخلي إذا كان النص طويلاً */
+            transform: translateY(25px) scale(0.96); /* نقطة انطلاق النافذة من الأسفل وبحجم أصغر */
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); /* تأثير ارتداد (Pop) حركي مذهل وحيوي */
+        }
+        .modal-overlay.fade-in .modal {
+            transform: translateY(0) scale(1); /* استقرار النافذة في مكانها وحجمها الطبيعي بفعل الـ Bounce */
+        }
+
+        .modal-media {
+            height: 265px; /* ارتفاع منطقة الصورة داخل النافذة */
+            overflow: hidden;
+            border-radius: 20px 20px 0 0; /* تدوير الحواف العلوية فقط لتتطابق مع النافذة */
+            position: relative;
+        }
+        .modal-media img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .modal-close {
+            position: absolute; /* تثبيت زر الإغلاق فوق الصورة */
+            top: 14px; right: 14px; /* زاوية يمنى عليا */
+            background: rgba(0,0,0,0.6); /* خلفية معتمة دائرية */
+            border: none;
+            color: #fff; /* لون علامة الإغلاق أبيض */
+            width: 36px; height: 36px; /* حجم الزر الدائري */
+            border-radius: 50%; /* تحويله لدائرة مثالية */
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.2s; /* إضافة حركة تفاعل للزر */
+            z-index: 2;
+        }
+        .modal-close:hover {
+            background: rgba(0,0,0,0.9); /* تعتيم كامل للخلفية عند الحوم */
+            transform: rotate(90deg); /* تدوير علامة الضرب برشاقة لتفاعل ممتع */
+        }
+
+        .modal-body { padding: 26px 28px 30px; } /* مسافات المحتوى الداخلي للنافذة */
+
+        .modal-name {
+            font-size: 1.5rem; /* حجم خط اسم الطبق في النافذة */
+            font-weight: 700;
+            color: var(--cream);
+            margin-bottom: 6px;
+            font-family: 'Playfair Display', serif;
+        }
+        .modal-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+        .modal-price small {
+            font-size: 0.82rem;
+            color: var(--cream-dim);
+            font-weight: 400;
+        }
+        .modal-divider {
+            height: 1px;
+            background: var(--card-border);
+            margin-bottom: 20px;
+        }
+        .modal-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+        .modal-desc {
+            color: var(--cream-dim);
+            font-size: 0.93rem;
+            font-weight: 300;
+            line-height: 1.85; /* تباعد أسطر مريح جداً للقراءة للقائمة الطويلة */
+        }
+        .modal-video-wrap { margin-top: 26px; }
+        .modal-video {
+            width: 100%;
+            border-radius: 12px; /* زوايا منحنية للفيديو */
+            outline: none;
+            margin-top: 10px;
+            background: #000;
+            border: 1px solid var(--card-border);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .cards-grid { grid-template-columns: 1fr; } /* تحويل الشبكة لعمود واحد كامل العرض للهواتف */
+            .nav-tab { font-size: 0.82rem; padding: 15px 10px; } /* تصغير حجم أزرار القائمة لتناسب الهواتف */
+            .modal-body { padding: 20px; } /* تقليص مسافات النافذة في الهواتف */
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <p class="hero-eyebrow">Restaurant L'Authentique</p>
+    <h1 class="hero-title">Notre Menu</h1>
+    <p class="hero-subtitle">Des plats soigneusement choisis — des saveurs authentiques inoubliables</p>
+    <div class="hero-divider"></div>
+</header>
+
+<nav class="nav-wrapper">
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-target="meals">
+            <span class="tab-icon">🍽️</span> Plats
+        </button>
+        <button class="nav-tab" data-target="desserts">
+            <span class="tab-icon">🍮</span> Desserts
+        </button>
+        <button class="nav-tab" data-target="drinks">
+            <span class="tab-icon">🍷</span> Boissons
+        </button>
+    </div>
+</nav>
+
+<main class="main-content">
+
+    <section class="menu-section active" id="meals">
+        <div class="section-header">
+            <h2 class="section-title">Plats Principaux</h2>
+            <p class="section-desc">Les meilleures recettes traditionnelles et contemporaines</p>
+        </div>
+        <div class="cards-grid" id="meals-grid"></div>
+    </section>
+
+    <section class="menu-section" id="desserts">
+        <div class="section-header">
+            <h2 class="section-title">Desserts</h2>
+            <p class="section-desc">Une touche sucrée pour couronner votre repas</p>
+        </div>
+        <div class="cards-grid" id="desserts-grid"></div>
+    </section>
+
+    <section class="menu-section" id="drinks">
+        <div class="section-header">
+            <h2 class="section-title">Boissons</h2>
+            <p class="section-desc">Des boissons rafraîchissantes pour chaque occasion</p>
+        </div>
+        <div class="cards-grid" id="drinks-grid"></div>
+    </section>
+
+</main>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal">
+        <div class="modal-media" id="modal-media">
+            <button class="modal-close" id="modal-close">✕</button>
+            <img id="modal-img" src="" alt="">
+        </div>
+        <div class="modal-body">
+            <h2 class="modal-name"   id="modal-name"></h2>
+            <p  class="modal-price" id="modal-price"></p>
+            <div class="modal-divider"></div>
+            <p class="modal-label">Détails du plat</p>
+            <p class="modal-desc"   id="modal-desc"></p>
+            <div class="modal-video-wrap" id="modal-video-wrap" style="display:none">
+                <p class="modal-label">Vidéo</p>
+                <video id="modal-video" class="modal-video" controls></video>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA — الأطباق والبيانات شاملة الأطباق الجديدة المضافة
+   ══════════════════════════════════════════ */
+const menuData = {
+    meals: [
+        {
+            name:     'Poulet rôti aux herbes',
+            price:    '24',
+            currency: 'CHF',
+            image:    'imges/Poulet rôti aux herbes.jpg',
+            desc:     'Poulet fermier rôti au four avec romarin, thym et ail confit',
+            fullDesc: 'Notre poulet fermier est mariné pendant 12 heures dans un mélange de romarin frais, de thym, d\'ail confit et d\'huile d\'olive extra vierge. Rôti lentement au four à basse température, il est servi avec des légumes de saison et une sauce au jus de rôti.',
+            video:    null
+        },
+        {
+            name:     'Tajine d\'agneau',
+            price:    '32',
+            currency: 'CHF',
+            image:    'imges/Tajine .jpg',
+            desc:     'Épaule d\'agneau mijotée aux épices douces, abricots et amandes',
+            fullDesc: 'Un tajine généreux préparé avec une épaule d\'agneau fondante, mijotée pendant 3 heures dans un bouillon parfumé aux épices ras el hanout, cannelle et safran. Garni d\'abricots secs et d\'amandes grillées, il est servi avec de la semoule fine.',
+            video:    null
+        },
+        {
+            name:     'Risotto aux champignons',
+            price:    '19',
+            currency: 'CHF',
+            image:    'imges/Risotto aux champignons.jpg',
+            desc:     'Riz Arborio crémeux aux champignons sauvages et parmesan affiné',
+            fullDesc: 'Un risotto onctueux préparé à la manière italienne, avec du riz Arborio cuit progressivement dans un bouillon de légumes maison. Agrémenté de champignons sauvages — cèpes, girolles et trompettes — et généreusement parsemé de parmesan 24 mois.',
+            video:    null
+        },
+        {
+            name:     'Saumon grillé',
+            price:    '28',
+            currency: 'CHF',
+            image:    'imges/Saumon grillé.jpg',
+            desc:     'Filet de saumon Label Rouge grillé, sauce citron-câpres',
+            fullDesc: 'Un filet de saumon Label Rouge grillé à la perfection, avec une peau croustillante et une chair fondante. Accompagné d\'une sauce légère au citron et câpres, de pommes de terre grenaille rôties et d\'une salade de roquette.',
+            video:    null
+        },
+        /* الطبق الجديد 1 في قسم المأكولات */
+        {
+            name:     'Entrecôte de Bœuf Grillée',
+            price:    '36',
+            currency: 'CHF',
+            image:    'imges/Entrecôte de Bœuf Grillée.jpg',
+            desc:     'Entrecôte grillée premium, beurre Maître d\'Hôtel et frites maison',
+            fullDesc: 'Une pièce de bœuf d\'exception de 300g, saisie à la flamme selon votre convenance. Couronnée d\'un beurre fait maison infusé aux herbes fraîches et au citron, accompagnée de frites dorées croustillantes coupées à la main.',
+            video:    null
+        },
+        /* الطبق الجديد 2 في قسم المأكولات */
+        {
+            name:     'Pâtes aux Fruits de Mer',
+            price:    '26',
+            currency: 'CHF',
+            image:    'imges/Pâtes aux Fruits de Mer.jpg',
+            desc:     'Linguines fraîches sautées aux crevettes, moules et tomates cerises',
+            fullDesc: 'De savoureuses linguines artisanales cuisinées al dente, magnifiées par un assortiment de fruits de mer frais de l\'océan, saisies à l\'ail, au piment doux, déglacées au vin blanc et agrémentées d\'un coulis de tomates fraîches.',
+            video:    'https://www.w3schools.com/html/mov_bbb.mp4'
+        }
+    ],
+
+    desserts: [
+        {
+            name:     'Crème brûlée',
+            price:    '9',
+            currency: 'CHF',
+            image:    'imges/Crème brûlée.jpg',
+            desc:     'Crème vanille onctueuse sous une fine croûte de caramel doré',
+            fullDesc: 'La crème brûlée maison est préparée avec de la crème entière et des gousses de vanille de Madagascar. Cuite au bain-marie puis refroidie pendant 4 heures, elle est caramélisée à la minute au chalumeau pour obtenir une fine croûte croquante.',
+            video:    null
+        },
+        {
+            name:     'Tarte Tatin',
+            price:    '11',
+            currency: 'CHF',
+            image:    'imges/Tarte Tatin.jpg',
+            desc:     'Tarte aux pommes caramélisées renversée, servie tiède avec crème fraîche',
+            fullDesc: 'Notre tarte Tatin est réalisée avec des pommes Golden caramélisées au beurre et au sucre roux, posées sur une pâte feuilletée pur beurre. Cuite à l\'envers et retournée à la sortie du four, elle est servie tiède avec une quenelle de crème fraîche épaisse.',
+            video:    null
+        },
+        {
+            name:     'Mousse au chocolat',
+            price:    '8',
+            currency: 'CHF',
+            image:    'imges/Mousse au chocolat.jpg',
+            desc:     'Mousse légère au chocolat noir 70%, éclats de cacao et fleur de sel',
+            fullDesc: 'Une mousse aérienne préparée avec du chocolat noir Valrhona 70%, des blancs d\'œufs montés en neige ferme et une touche de fleur de sel. Servie dans un verre avec des éclats de cacao et un fin voile de chocolat blanc râpé.',
+            video:    null
+        },
+        /* الحلوى الجديدة المضافة */
+        {
+            name:     'Fondant au Chocolat Coeur Coulant',
+            price:    '12',
+            currency: 'CHF',
+            image:    'imges/Fondant au Chocolat Coeur Coulant.jpg',
+            desc:     'Gâteau au chocolat intense avec un cœur coulant, glace vanille',
+            fullDesc: 'Un délicieux gâteau individuel cuit à la minute, libérant un cœur intensément coulant au chocolat noir. Accompagné d\'une boule de crème glacée artisanale à la vanille bourbon pour un contraste chaud-froid mémorable.',
+            video:    'https://www.w3schools.com/html/mov_bbb.mp4'
+        }
+    ],
+
+    drinks: [
+        {
+            name:     'Limonade ',
+            price:    '5',
+            currency: 'CHF',
+            image:    'imges/Limonade.jpg',
+            desc:     'Citrons pressés du jour, menthe fraîche et eau pétillante',
+            fullDesc: 'Préparée chaque matin avec des citrons jaunes pressés à la main, du sucre de canne et des feuilles de menthe fraîche. Servie bien froide avec des glaçons et une rondelle de citron. Disponible en version gazeuse ou plate.',
+            video:    null
+        },
+        {
+            name:     'Café au lait',
+            price:    '4',
+            currency: 'CHF',
+            image:    'imges/Café au lait.jpg',
+            desc:     'Espresso intense avec lait entier micro-moussé à la vapeur',
+            fullDesc: 'Un espresso double extrait de notre blend maison, allié à du lait entier chauffé et moussé à la vapeur pour obtenir une texture soyeuse. Servi dans un grand verre avec une légère couche de mousse lactée et un nuage de cacao.',
+            video:    null
+        },
+        {
+            name:     'Mojito sans alcool',
+            price:    '6',
+            currency: 'CHF',
+            image:    'imges/Mojito sans alcool.jpg',
+            desc:     'Menthe fraîche, citron vert, sirop de canne et eau gazeuse',
+            fullDesc: 'Un mojito virgin rafraîchissant préparé avec des feuilles de menthe fraîche écrasées, du jus de citron vert pressé, du sirop de canne artisanal et de l\'eau gazeuse. Servi dans un grand verre avec de la glace pilée et une tige de menthe.',
+            video:    null
+        },
+        /* المشروب الجديد المضاف */
+        {
+            name:     'Thé Glacé Pêche Hibiscus',
+            price:    '6.5',
+            currency: 'CHF',
+            image:    'imges/Thé Glacé Pêche Hibiscus.jpg',
+            desc:     'Infusion froide de fleurs d\'hibiscus sauvage et nectar de pêche',
+            fullDesc: 'Une boisson signature désaltérante, obtenue par une infusion lente de 8 heures de fleurs d\'hibiscus séchées, mariée harmonieusement à la douceur du jus de pêche blanche naturelle et servie sur un lit de glaçons.',
+            video:    null
+        }
+    ]
+};
+
+/* ══════════════════════════════════════════
+   RENDER CARDS WITH STAGGERED EFFECT
+   ══════════════════════════════════════════ */
+function createCard(item, section, index) {
+    const card = document.createElement('div'); /* إنشاء عنصر بطاقة html */
+    card.className = 'card'; /* تعيين كلاس التنسيق الافتراضي */
+    card.innerHTML = `
+        <div class="card-media">
+            <img src="${item.image}" alt="${item.name}" loading="lazy">
+            <div class="badge-price">${item.price} ${item.currency}</div>
+            ${item.video ? '<div class="badge-video">▶ Vidéo</div>' : ''}
+        </div>
+        <div class="card-body">
+            <h3 class="card-name">${item.name}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <div class="card-footer">
+                <div class="card-price">${item.price}<small>${item.currency}</small></div>
+                <button class="btn-details"
+                        data-section="${section}"
+                        data-index="${index}">Détails →</button>
+            </div>
+        </div>
+    `; /* حقن الهيكل الداخلي للبطاقة بالبيانات */
+    return card; /* إرجاع البطاقة الجاهزة لبناء الشبكة */
+}
+
+/* وظيفة مخصصة لبناء وعرض البطاقات بحركة متتالية وانسيابية مريحة للعين */
+function renderGrid(section) {
+    const grid = document.getElementById(`${section}-grid`); /* جلب شبكة عرض القسم المستهدف */
+    grid.innerHTML = ''; /* مسح المحتويات السابقة تماماً لمنع تكرار المكونات */
+    menuData[section].forEach((item, i) => {
+        const card = createCard(item, section, i); /* بناء البطاقة الفردية */
+        grid.appendChild(card); /* إدراج البطاقة في هيكل الشبكة للموقع */
+        setTimeout(() => {
+            card.classList.add('loaded'); /* إضافة كلاس تفعيل الحركة للبطاقة تدريجياً بفاصل زمني */
+        }, i * 60); /* 60 ميلي ثانية تعطي تأخيراً متتابعاً فخماً جداً أثناء الظهور */
+    });
+}
+
+/* التهيئة الأولية لعرض المحتوى وتأثيرات الصعود */
+const activeSection = document.querySelector('.menu-section.active'); /* جلب القسم الافتراضي النشط */
+renderGrid(activeSection.id); /* توليد بطاقات المأكولات فوراً */
+setTimeout(() => activeSection.classList.add('fade-in'), 50); /* تفعيل حركة ظهور حاوية القسم بنعومة */
+
+/* ══════════════════════════════════════════
+   SMOOTH TAB SWITCHING WITH TRANSITIONS
+   ══════════════════════════════════════════ */
+document.querySelectorAll('.nav-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        if(tab.classList.contains('active')) return; /* حماية: إذا كان التبويب نشطاً بالفعل لا تفعل شيئاً */
+        
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active')); /* إزالة التنشيط من كافة الأزرار */
+        tab.classList.add('active'); /* تنشيط الزر الذي تم ضغطه حالياً */
+        
+        const currentSection = document.querySelector('.menu-section.active'); /* تحديد القسم المعروض حالياً */
+        const targetSection = document.getElementById(tab.dataset.target); /* تحديد القسم الجديد المراد الانتقال إليه */
+        
+        currentSection.classList.remove('fade-in'); /* سحب الشفافية من القسم الحالي ليتلاشى أولاً قبل الاختفاء */
+        
+        setTimeout(() => {
+            currentSection.classList.remove('active'); /* إخفاء القسم القديم تماماً من التصميم */
+            targetSection.classList.add('active'); /* إظهار القسم الجديد في هيكل الصفحة */
+            renderGrid(tab.dataset.target); /* إعادة بناء شبكة الأطباق للقسم الجديد لبدء حركات الدخول المتتالية */
+            
+            setTimeout(() => {
+                targetSection.classList.add('fade-in'); /* تطبيق تأثير الدخول الانزلاقي على الحاوية الجديدة */
+            }, 50); /* تأخير مجهري لضمان استقرار الهيكل قبل تطبيق الانتقال */
+        }, 250); /* وقت الانتظار يتوافق مع سرعة تلاشي القسم القديم لضمان تداخل رائع للحركات */
+
+        window.scrollTo({ top: 0, behavior: 'smooth' }); /* التمرير بسلاسة هادئة لأعلى الصفحة لجعل العرض مثالي */
+    });
+});
+
+/* ══════════════════════════════════════════
+   MODAL ANIMATION IMPROVEMENTS
+   ══════════════════════════════════════════ */
+const modal     = document.getElementById('modal'); /* جلب حاوية النافذة المنبثقة الكبرى */
+const modalImg  = document.getElementById('modal-img');
+const modalName = document.getElementById('modal-name');
+const modalPric = document.getElementById('modal-price');
+const modalDesc = document.getElementById('modal-desc');
+const modalVWrp = document.getElementById('modal-video-wrap');
+const modalVid  = document.getElementById('modal-video');
+const modalBtn  = document.getElementById('modal-close');
+
+function openModal(item) {
+    modalImg.src              = item.image; /* تعيين صورة الطبق بالتفصيل */
+    modalImg.alt              = item.name;
+    modalName.textContent     = item.name; /* تعيين الاسم */
+    modalPric.innerHTML       = `${item.price} <small>${item.currency}</small>`; /* إدراج السعر والعملة */
+    modalDesc.textContent     = item.fullDesc; /* إدراج الوصف الكامل والموسع للطبق */
+
+    if (item.video) {
+        modalVid.src           = item.video; /* تعيين رابط الفيديو إذا وجد */
+        modalVWrp.style.display = 'block'; /* إظهار صندوق الفيديو */
+    } else {
+        modalVid.src           = ''; /* تفريغ الرابط في حال غياب الفيديو */
+        modalVWrp.style.display = 'none'; /* إخفاء قسم الفيديو كلياً */
+    }
+
+    modal.classList.add('open'); /* فتح النافذة في هيكل الصفحة أولاً */
+    setTimeout(() => {
+        modal.classList.add('fade-in'); /* إطلاق حركات التلاشي والـ Pop المطاطية الرائعة عبر الكلاس المخصص */
+    }, 10); /* تأخير بسيط جداً لبدء الإنفجار الحركي بشكل صحيح */
+    document.body.style.overflow = 'hidden'; /* تجميد حركة تصفح الموقع بالخلفية لراحة المستخدم */
+}
+
+function closeModal() {
+    modal.classList.remove('fade-in'); /* إرجاع النافذة لنقطة الاختفاء والتلاشي العكسي المريح */
+    setTimeout(() => {
+        modal.classList.remove('open'); /* سحب النافذة بالكامل من العرض بعد اكتمال التلاشي */
+        document.body.style.overflow = ''; /* إعادة تفعيل التصفح الطبيعي للموقع */
+        modalVid.pause(); /* إيقاف تشغيل الفيديو فوراً إذا كان يعمل لحفظ الأداء وصوت المستخدم */
+        modalVid.src = ''; /* إخلاء المسار لتهيئة النافذة للطبق القادم */
+    }, 300); /* يتطابق الوقت مع مدة حركة الانتقال العكسية للـ CSS */
+}
+
+/* تفويض الأحداث للضغط على الأزرار لمرونة فائقة */
+document.addEventListener('click', e => {
+    if (e.target.classList.contains('btn-details')) {
+        const { section, index } = e.target.dataset; /* استخراج معلومات القسم والترتيب للطبق */
+        openModal(menuData[section][+index]); /* استدعاء دالة الفتح وتمرير بيانات الطبق المقابل */
+    }
+});
+
+modalBtn.addEventListener('click', closeModal); /* ربط زر الضرب بوظيفة الإغلاق السلس */
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); }); /* إغلاق النافذة تلقائياً عند النقر على المساحة السوداء المحيطة بها */
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); }); /* إغلاق ذكي وسريع بمجرد ضغط زر الـ Escape من لوحة المفاتيح */
+</script>
+
+</body>
+</html>
